@@ -451,7 +451,7 @@
     }
 
     /* ==========================================================================
-       SECTION 1: OVERALL LEARNING BARS & YEAR ROWS
+       HORIZONTAL BARS & YEAR ROWS
        ========================================================================== */
     .year-bars {
       display: flex;
@@ -531,7 +531,7 @@
       background: linear-gradient(90deg, var(--ta-green) 0%, var(--ta-green-bright) 100%);
     }
 
-    /* Strategic ILT Depth Callout Card */
+    /* Strategic Callout Card */
     .insight-callout {
       margin-top: 20px;
       background: linear-gradient(135deg, var(--ta-pine) 0%, #07441F 100%);
@@ -601,7 +601,7 @@
     }
 
     /* ==========================================================================
-       SECTION 2: LINKEDIN LEARNING ENGAGEMENT (SVG RINGS - NO BENCHMARKS)
+       LINKEDIN LEARNING ENGAGEMENT (SVG RINGS - NO BENCHMARKS)
        ========================================================================== */
     .rings-pair {
       display: grid;
@@ -698,10 +698,12 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
     /* ==========================================================================
-       SECTION 3: TOP 5 LINKEDIN LEARNING COURSES (INTERACTIVE COMPARISON)
+       TOP 5 LINKEDIN LEARNING COURSES (INTERACTIVE COMPARISON)
        ========================================================================== */
     .course-tabs {
       display: flex;
@@ -1270,6 +1272,152 @@
     </section>
 
     <!-- ======================================================================
+         NEW SECTION: MANAGER BASECAMP (ABOVE LINKEDIN LEARNING SECTIONS)
+         ====================================================================== -->
+    <section class="dashboard-section" aria-labelledby="sec-basecamp-title">
+      <div class="section-header">
+        <div class="section-title-group">
+          <div class="section-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 3 4 8 5-5 5 15H2L8 3z"></path></svg>
+          </div>
+          <div>
+            <h2 id="sec-basecamp-title" class="section-title">Manager Basecamp</h2>
+            <p class="section-sub">Year-over-year leadership cohort delivery and estimated participant reach</p>
+          </div>
+        </div>
+        <div class="mini-bubbles" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <!-- Basecamp Card 1: Torch Group Coaching -->
+        <article class="card">
+          <div>
+            <div class="card-top">
+              <h3 class="card-label">Torch Group Coaching - Manager Basecamp: Grow Others</h3>
+              <span class="delta-badge delta-neutral">▼ -3 cohorts (-42.9%)</span>
+            </div>
+            <div class="year-bars">
+              <div class="year-row" data-year="2026">
+                <div class="year-row-header">
+                  <span class="year-tag y2026">2026</span>
+                  <span class="year-value">4 cohorts</span>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill y2026" data-width="57.1%"></div>
+                </div>
+              </div>
+              <div class="year-row" data-year="2025">
+                <div class="year-row-header">
+                  <span class="year-tag y2025">2025</span>
+                  <span class="year-value muted-val">7 cohorts</span>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill y2025" data-width="100%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="card-footnote">
+            <span>Avg. 7 employees / cohort</span>
+            <strong>~49 → ~28 est. employees</strong>
+          </div>
+        </article>
+
+        <!-- Basecamp Card 2: JM Reid Emerging Leaders Live Programming -->
+        <article class="card major-shift">
+          <div>
+            <div class="card-top">
+              <h3 class="card-label">JM Reid Emerging Leaders Live Programming</h3>
+              <span class="delta-badge delta-up-strong">▲ +2 cohorts (+100%)</span>
+            </div>
+            <div class="year-bars">
+              <div class="year-row" data-year="2026">
+                <div class="year-row-header">
+                  <span class="year-tag y2026">2026</span>
+                  <span class="year-value">4 cohorts</span>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill y2026" data-width="100%"></div>
+                </div>
+              </div>
+              <div class="year-row" data-year="2025">
+                <div class="year-row-header">
+                  <span class="year-tag y2025">2025</span>
+                  <span class="year-value muted-val">2 cohorts</span>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill y2025" data-width="50%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="card-footnote">
+            <span>Avg. 20 employees / cohort</span>
+            <strong>~40 → ~80 est. employees</strong>
+          </div>
+        </article>
+
+        <!-- Basecamp Card 3: Grow the Business: The Summit Series -->
+        <article class="card major-shift">
+          <div>
+            <div class="card-top">
+              <h3 class="card-label">Grow the Business: The Summit Series</h3>
+              <span class="delta-badge delta-up-strong">▲ +2 cohorts (+200%)</span>
+            </div>
+            <div class="year-bars">
+              <div class="year-row" data-year="2026">
+                <div class="year-row-header">
+                  <span class="year-tag y2026">2026</span>
+                  <span class="year-value">3 cohorts</span>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill y2026" data-width="100%"></div>
+                </div>
+              </div>
+              <div class="year-row" data-year="2025">
+                <div class="year-row-header">
+                  <span class="year-tag y2025">2025</span>
+                  <span class="year-value muted-val">1 cohort</span>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill y2025" data-width="33.3%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="card-footnote">
+            <span>Avg. 13 employees / cohort</span>
+            <strong>~13 → ~39 est. employees</strong>
+          </div>
+        </article>
+      </div>
+
+      <!-- Manager Basecamp Portfolio Shift Callout -->
+      <div class="insight-callout">
+        <div>
+          <span class="insight-badge">Cohort Portfolio Expansion</span>
+          <div class="insight-headline">10 → 11 Total Cohorts (+10%), <strong>+44.1% Estimated Participant Reach</strong></div>
+          <p style="font-size: 0.88rem; color: rgba(255,255,255,0.8); margin-top: 4px;">
+            Scaling higher-capacity live cohorts across <em>JM Reid Emerging Leaders</em> (2 → 4) and <em>The Summit Series</em> (1 → 3) expanded estimated leadership reach from ~102 to ~147 employees.
+          </p>
+        </div>
+        <div class="insight-math">
+          <div class="math-box">
+            <small>2025 Est. Reach</small>
+            <span>~102 emp</span>
+          </div>
+          <div style="color: var(--ta-green); font-weight: 800; font-size: 1.25rem;">→</div>
+          <div class="math-box highlight">
+            <small>2026 Est. Reach</small>
+            <span>~147 emp</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
          SECTION 2: LINKEDIN LEARNING ENGAGEMENT (NO BENCHMARKS)
          ====================================================================== -->
     <section class="dashboard-section" aria-labelledby="sec2-title">
@@ -1773,6 +1921,7 @@
           '• Total Learning Hours: 16,331 hrs in 2026 vs. 15,621 hrs in 2025 (+710 hrs / +4.5%)',
           '• Instructor-Led Training (ILT) Hours: 272.25 hrs in 2026 vs. 125.25 hrs in 2025 (+147 hrs / +117.4%)',
           '• ILT Courses: 22 courses in 2026 vs. 36 in 2025 (Avg. course depth jumped from 3.48 hrs to 12.38 hrs)',
+          '• Manager Basecamp Cohorts (11 in 2026 vs. 10 in 2025 | ~147 vs. ~102 est. employees): Torch Group Coaching (4 vs. 7, avg 7 emp), JM Reid Emerging Leaders (4 vs. 2, avg 20 emp), Grow the Business: The Summit Series (3 vs. 1, avg 13 emp)',
           '• LinkedIn Learning: 43% logins (vs. 70%), 20 avg video views (vs. 24), 2h 8m avg hours/viewer (vs. 2h 11m)',
           '• 2026 #1 Course: Building the Reputation and Skills to Become a First-Time Manager (68 viewers)',
           '• New 2026 Top-5 Entries: Collaborative Psychological Safety (#3, 52 viewers) & Claude Code 101 by Anthropic (#4, 45 viewers)'
