@@ -1,0 +1,1803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Learning &amp; Development: 2025 vs. 2026</title>
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       DESIGN TOKENS & TRIPADVISOR-INSPIRED BRAND PALETTE
+       ========================================================================== */
+    :root {
+      --ta-pine: #002B11;
+      --ta-pine-light: #06401D;
+      --ta-green: #34E0A1;
+      --ta-green-bright: #00EB5B;
+      --ta-green-soft: #E6FBF3;
+      --ta-green-border: #A9F3D7;
+      --ta-bg: #F2F5F3;
+      --ta-white: #FFFFFF;
+      --ta-text-main: #002B11;
+      --ta-text-muted: #4A6052;
+      --ta-text-subtle: #6E8276;
+      --ta-border: #DCE5DF;
+      --ta-amber-bg: #FFF7E6;
+      --ta-amber-text: #8A5300;
+      --ta-amber-border: #F5D28E;
+      --ta-rose-bg: #FFF0F3;
+      --ta-rose-text: #9E1C38;
+      --ta-rose-border: #F8C6D0;
+      --shadow-sm: 0 2px 8px rgba(0, 43, 17, 0.05);
+      --shadow-md: 0 8px 24px rgba(0, 43, 17, 0.08);
+      --shadow-lg: 0 14px 36px rgba(0, 43, 17, 0.14);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --radius-pill: 9999px;
+      --transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* ==========================================================================
+       RESET & BASE STYLES
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--ta-bg);
+      color: var(--ta-text-main);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      letter-spacing: -0.02em;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    /* ==========================================================================
+       LAYOUT & CONTAINER
+       ========================================================================== */
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ==========================================================================
+       HERO HEADER (NO LOGO / WORDMARK)
+       ========================================================================== */
+    .hero {
+      background: linear-gradient(145deg, var(--ta-pine) 0%, #033918 65%, #064D22 100%);
+      color: var(--ta-white);
+      padding: 44px 0 56px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Subtle decorative background circles */
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -120px;
+      right: -80px;
+      width: 360px;
+      height: 360px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(52, 224, 161, 0.16) 0%, rgba(52, 224, 161, 0) 70%);
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .hero-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    /* Signature 5-bubble rating motif */
+    .bubble-motif {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(52, 224, 161, 0.3);
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+    }
+
+    .bubble-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background-color: var(--ta-green);
+      box-shadow: 0 0 8px rgba(52, 224, 161, 0.6);
+      display: inline-block;
+    }
+
+    .bubble-dot.half {
+      background: linear-gradient(90deg, var(--ta-green) 50%, rgba(255,255,255,0.25) 50%);
+    }
+
+    .bubble-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ta-green);
+      margin-left: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .hero-title {
+      font-size: clamp(1.85rem, 4vw, 2.85rem);
+      font-weight: 800;
+      line-height: 1.15;
+      color: var(--ta-white);
+      margin-bottom: 8px;
+    }
+
+    .hero-title span {
+      color: var(--ta-green);
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1rem, 1.8vw, 1.15rem);
+      color: rgba(255, 255, 255, 0.82);
+      max-width: 680px;
+    }
+
+    /* ==========================================================================
+       INTERACTIVE CONTROL BAR
+       ========================================================================== */
+    .controls-wrapper {
+      margin-top: -28px;
+      position: relative;
+      z-index: 10;
+      margin-bottom: 28px;
+    }
+
+    .controls-bar {
+      background: var(--ta-white);
+      border: 1px solid var(--ta-border);
+      border-radius: var(--radius-lg);
+      padding: 14px 18px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .segmented-group {
+      display: inline-flex;
+      background: var(--ta-bg);
+      padding: 4px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--ta-border);
+      flex-wrap: wrap;
+    }
+
+    .seg-btn {
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--ta-text-muted);
+      transition: var(--transition);
+    }
+
+    .seg-btn:hover {
+      color: var(--ta-pine);
+    }
+
+    .seg-btn.active {
+      background: var(--ta-pine);
+      color: var(--ta-white);
+      box-shadow: 0 2px 8px rgba(0, 43, 17, 0.2);
+    }
+
+    .shifts-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 18px;
+      border-radius: var(--radius-pill);
+      font-size: 0.875rem;
+      font-weight: 700;
+      background: var(--ta-green-soft);
+      color: var(--ta-pine);
+      border: 1.5px solid var(--ta-green);
+      transition: var(--transition);
+    }
+
+    .shifts-toggle-btn:hover {
+      background: var(--ta-green);
+      transform: translateY(-1px);
+    }
+
+    .shifts-toggle-btn.active {
+      background: var(--ta-green);
+      color: var(--ta-pine);
+      box-shadow: 0 4px 14px rgba(52, 224, 161, 0.35);
+    }
+
+    /* ==========================================================================
+       KEY SHIFTS CALLOUT BANNER (COLLAPSIBLE / HIGHLIGHTABLE)
+       ========================================================================== */
+    .shifts-banner {
+      background: var(--ta-white);
+      border: 2px solid var(--ta-green);
+      border-radius: var(--radius-lg);
+      padding: 22px 24px;
+      margin-bottom: 32px;
+      box-shadow: var(--shadow-md);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+      transition: var(--transition);
+    }
+
+    .shifts-banner.hidden {
+      display: none;
+    }
+
+    .shift-pill-card {
+      background: var(--ta-bg);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      border-left: 4px solid var(--ta-green-bright);
+    }
+
+    .shift-pill-card.caution {
+      border-left-color: #F59E0B;
+    }
+
+    .shift-pill-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ta-text-muted);
+      margin-bottom: 4px;
+    }
+
+    .shift-pill-stat {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--ta-pine);
+      margin-bottom: 4px;
+    }
+
+    .shift-pill-desc {
+      font-size: 0.84rem;
+      color: var(--ta-text-muted);
+    }
+
+    /* ==========================================================================
+       SECTION HEADERS
+       ========================================================================== */
+    .dashboard-section {
+      margin-bottom: 44px;
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--ta-border);
+    }
+
+    .section-title-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .section-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--ta-pine);
+      color: var(--ta-green);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .section-title {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--ta-pine);
+    }
+
+    .section-sub {
+      font-size: 0.9rem;
+      color: var(--ta-text-muted);
+    }
+
+    .mini-bubbles {
+      display: inline-flex;
+      gap: 5px;
+    }
+
+    .mini-bubbles span {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--ta-green);
+    }
+
+    /* ==========================================================================
+       CARDS & BADGES
+       ========================================================================== */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--ta-white);
+      border: 1px solid var(--ta-border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--ta-green);
+    }
+
+    /* Highlighted state when 'Highlight Key Shifts' is active */
+    body.highlight-shifts .card.major-shift {
+      border: 2px solid var(--ta-green-bright);
+      box-shadow: 0 10px 28px rgba(0, 235, 91, 0.14);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .card-label {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--ta-pine);
+    }
+
+    /* YoY Delta Badges */
+    .delta-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      border-radius: var(--radius-pill);
+      font-size: 0.78rem;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .delta-up {
+      background: var(--ta-green-soft);
+      color: #005A2B;
+      border: 1px solid var(--ta-green-border);
+    }
+
+    .delta-up-strong {
+      background: var(--ta-green-bright);
+      color: var(--ta-pine);
+      box-shadow: 0 2px 10px rgba(0, 235, 91, 0.35);
+    }
+
+    .delta-down {
+      background: var(--ta-rose-bg);
+      color: var(--ta-rose-text);
+      border: 1px solid var(--ta-rose-border);
+    }
+
+    .delta-neutral {
+      background: var(--ta-amber-bg);
+      color: var(--ta-amber-text);
+      border: 1px solid var(--ta-amber-border);
+    }
+
+    /* ==========================================================================
+       SECTION 1: OVERALL LEARNING BARS & YEAR ROWS
+       ========================================================================== */
+    .year-bars {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .year-row {
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    /* Year Focus Filter States */
+    body[data-year-focus="2026"] .year-row[data-year="2025"] {
+      opacity: 0.32;
+    }
+
+    body[data-year-focus="2025"] .year-row[data-year="2026"] {
+      opacity: 0.32;
+    }
+
+    .year-row-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 6px;
+    }
+
+    .year-tag {
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 6px;
+    }
+
+    .year-tag.y2025 {
+      background: #E8EEEA;
+      color: var(--ta-text-muted);
+    }
+
+    .year-tag.y2026 {
+      background: var(--ta-pine);
+      color: var(--ta-green);
+    }
+
+    .year-value {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--ta-pine);
+    }
+
+    .year-value.muted-val {
+      font-size: 1.2rem;
+      color: var(--ta-text-muted);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      background: var(--ta-bg);
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: var(--radius-pill);
+      width: 0%;
+      transition: width 1s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .progress-fill.y2025 {
+      background: #9BB0A3;
+    }
+
+    .progress-fill.y2026 {
+      background: linear-gradient(90deg, var(--ta-green) 0%, var(--ta-green-bright) 100%);
+    }
+
+    /* Strategic ILT Depth Callout Card */
+    .insight-callout {
+      margin-top: 20px;
+      background: linear-gradient(135deg, var(--ta-pine) 0%, #07441F 100%);
+      color: var(--ta-white);
+      border-radius: var(--radius-lg);
+      padding: 20px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .insight-badge {
+      display: inline-block;
+      background: var(--ta-green);
+      color: var(--ta-pine);
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 6px;
+    }
+
+    .insight-headline {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--ta-white);
+    }
+
+    .insight-headline strong {
+      color: var(--ta-green);
+    }
+
+    .insight-math {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: rgba(255, 255, 255, 0.08);
+      padding: 12px 18px;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(52, 224, 161, 0.25);
+    }
+
+    .math-box {
+      text-align: center;
+    }
+
+    .math-box small {
+      display: block;
+      font-size: 0.72rem;
+      color: rgba(255, 255, 255, 0.7);
+      text-transform: uppercase;
+    }
+
+    .math-box span {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 800;
+    }
+
+    .math-box.highlight span {
+      color: var(--ta-green);
+    }
+
+    /* ==========================================================================
+       SECTION 2: LINKEDIN LEARNING ENGAGEMENT (SVG RINGS - NO BENCHMARKS)
+       ========================================================================== */
+    .rings-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 6px;
+    }
+
+    .ring-item {
+      background: var(--ta-bg);
+      border-radius: var(--radius-md);
+      padding: 16px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    body[data-year-focus="2026"] .ring-item[data-year="2025"] {
+      opacity: 0.32;
+    }
+
+    body[data-year-focus="2025"] .ring-item[data-year="2026"] {
+      opacity: 0.32;
+    }
+
+    .ring-svg-wrap {
+      position: relative;
+      width: 108px;
+      height: 108px;
+      margin-bottom: 10px;
+    }
+
+    .ring-svg {
+      width: 108px;
+      height: 108px;
+      transform: rotate(-90deg);
+    }
+
+    .ring-bg {
+      fill: none;
+      stroke: #DCE5DF;
+      stroke-width: 10;
+    }
+
+    .ring-progress {
+      fill: none;
+      stroke-width: 10;
+      stroke-linecap: round;
+      stroke-dasharray: 276.46; /* 2 * PI * 44 */
+      stroke-dashoffset: 276.46;
+      transition: stroke-dashoffset 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .ring-progress.y2025 {
+      stroke: #7F9A8A;
+    }
+
+    .ring-progress.y2026 {
+      stroke: var(--ta-green);
+    }
+
+    .ring-center-text {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ring-val {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--ta-pine);
+      line-height: 1.1;
+    }
+
+    .ring-yr {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--ta-text-muted);
+      margin-top: 2px;
+    }
+
+    .card-footnote {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--ta-border);
+      font-size: 0.82rem;
+      color: var(--ta-text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* ==========================================================================
+       SECTION 3: TOP 5 LINKEDIN LEARNING COURSES (INTERACTIVE COMPARISON)
+       ========================================================================== */
+    .course-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .course-tab {
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      font-size: 0.85rem;
+      font-weight: 600;
+      background: var(--ta-white);
+      color: var(--ta-text-muted);
+      border: 1px solid var(--ta-border);
+      transition: var(--transition);
+    }
+
+    .course-tab:hover {
+      border-color: var(--ta-pine);
+      color: var(--ta-pine);
+    }
+
+    .course-tab.active {
+      background: var(--ta-pine);
+      color: var(--ta-white);
+      border-color: var(--ta-pine);
+    }
+
+    .courses-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 24px;
+    }
+
+    .year-column {
+      background: var(--ta-white);
+      border: 1px solid var(--ta-border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+      transition: opacity 0.25s ease;
+    }
+
+    body[data-year-focus="2026"] .year-column[data-year="2025"] {
+      opacity: 0.42;
+    }
+
+    body[data-year-focus="2025"] .year-column[data-year="2026"] {
+      opacity: 0.42;
+    }
+
+    .col-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--ta-border);
+    }
+
+    .col-title {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--ta-pine);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .course-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .course-item {
+      border: 1px solid var(--ta-border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      background: var(--ta-bg);
+      transition: var(--transition);
+      cursor: pointer;
+      position: relative;
+    }
+
+    .course-item:hover, .course-item.linked-hover {
+      background: var(--ta-white);
+      border-color: var(--ta-green);
+      box-shadow: 0 6px 18px rgba(0, 43, 17, 0.08);
+      transform: translateX(3px);
+    }
+
+    .course-item.dimmed {
+      opacity: 0.28;
+      transform: scale(0.99);
+    }
+
+    .course-item.selected-course {
+      background: var(--ta-white);
+      border: 2px solid var(--ta-pine);
+    }
+
+    .course-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .rank-badge {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: var(--ta-pine);
+      color: var(--ta-green);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .rank-badge.y2025-rank {
+      background: #DCE5DF;
+      color: var(--ta-pine);
+    }
+
+    .course-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .course-name {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--ta-pine);
+      line-height: 1.35;
+      margin-bottom: 8px;
+    }
+
+    .course-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.8rem;
+      color: var(--ta-text-muted);
+      margin-bottom: 8px;
+    }
+
+    .meta-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--ta-white);
+      padding: 3px 9px;
+      border-radius: 6px;
+      border: 1px solid var(--ta-border);
+      font-weight: 600;
+    }
+
+    /* Viewer popularity mini bar */
+    .viewer-bar-wrap {
+      width: 100%;
+      height: 6px;
+      background: #DCE5DF;
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+      margin-bottom: 8px;
+    }
+
+    .viewer-bar-fill {
+      height: 100%;
+      border-radius: var(--radius-pill);
+      background: var(--ta-green);
+    }
+
+    .viewer-bar-fill.y2025 {
+      background: #7F9A8A;
+    }
+
+    /* YoY Status Badge inside 2026 courses */
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+    }
+
+    .status-new {
+      background: var(--ta-green-bright);
+      color: var(--ta-pine);
+    }
+
+    .status-up {
+      background: var(--ta-green-soft);
+      color: #005A2B;
+      border: 1px solid var(--ta-green-border);
+    }
+
+    .status-steady {
+      background: #E8EEEA;
+      color: var(--ta-pine);
+    }
+
+    .status-down {
+      background: var(--ta-amber-bg);
+      color: var(--ta-amber-text);
+      border: 1px solid var(--ta-amber-border);
+    }
+
+    /* Interactive Course Detail Drawer */
+    .course-detail-drawer {
+      margin-top: 20px;
+      background: var(--ta-white);
+      border: 1.5px solid var(--ta-pine);
+      border-radius: var(--radius-lg);
+      padding: 18px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .drawer-title {
+      font-weight: 700;
+      color: var(--ta-pine);
+      font-size: 0.95rem;
+    }
+
+    .drawer-desc {
+      font-size: 0.86rem;
+      color: var(--ta-text-muted);
+      margin-top: 2px;
+    }
+
+    /* ==========================================================================
+       FOOTER & ACTIONS
+       ========================================================================== */
+    .footer {
+      border-top: 1px solid var(--ta-border);
+      background: var(--ta-white);
+      padding: 28px 0 40px;
+      margin-top: 20px;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .footer-note {
+      font-size: 0.85rem;
+      color: var(--ta-text-muted);
+    }
+
+    .footer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 10px 16px;
+      border-radius: var(--radius-pill);
+      font-size: 0.85rem;
+      font-weight: 700;
+      transition: var(--transition);
+    }
+
+    .btn-primary {
+      background: var(--ta-pine);
+      color: var(--ta-white);
+    }
+
+    .btn-primary:hover {
+      background: var(--ta-pine-light);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--ta-bg);
+      color: var(--ta-pine);
+      border: 1px solid var(--ta-border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--ta-pine);
+    }
+
+    /* Toast Notification (replaces alert) */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--ta-pine);
+      color: var(--ta-white);
+      border: 1px solid var(--ta-green);
+      padding: 12px 20px;
+      border-radius: var(--radius-pill);
+      font-size: 0.88rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      transform: translateY(16px);
+      pointer-events: none;
+      transition: var(--transition);
+      z-index: 100;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==========================================================================
+       PRINT & RESPONSIVE MEDIA QUERIES
+       ========================================================================== */
+    @media (max-width: 640px) {
+      .hero {
+        padding: 32px 0 46px;
+      }
+      .controls-bar {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .segmented-group {
+        justify-content: center;
+      }
+      .shifts-toggle-btn {
+        justify-content: center;
+      }
+      .courses-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media print {
+      .controls-wrapper, .course-tabs, .footer-actions, .toast {
+        display: none !important;
+      }
+      body {
+        background: #FFFFFF;
+      }
+      .card, .year-column {
+        box-shadow: none !important;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body data-year-focus="all" class="highlight-shifts">
+
+  <!-- ========================================================================
+       HERO HEADER (NO LOGO OR WORDMARK)
+       ======================================================================== -->
+  <header class="hero">
+    <div class="container hero-inner">
+      <div class="hero-top-row">
+        <div class="bubble-motif" aria-label="5 out of 5 rating motif">
+          <span class="bubble-dot"></span>
+          <span class="bubble-dot"></span>
+          <span class="bubble-dot"></span>
+          <span class="bubble-dot"></span>
+          <span class="bubble-dot"></span>
+          <span class="bubble-label">Annual Impact Report</span>
+        </div>
+      </div>
+
+      <div>
+        <h1 class="hero-title">Learning &amp; Development: <span>2025 vs. 2026</span></h1>
+        <p class="hero-subtitle">Year-over-Year Performance, Instructor-Led Depth &amp; LinkedIn Learning Engagement Insights</p>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       INTERACTIVE VIEW & SHIFT CONTROLS
+       ======================================================================== -->
+  <div class="container controls-wrapper">
+    <div class="controls-bar" role="region" aria-label="Dashboard View Controls">
+      <div class="segmented-group" role="group" aria-label="Year Focus Filter">
+        <button type="button" class="seg-btn active" data-focus="all">Compare Both (YoY)</button>
+        <button type="button" class="seg-btn" data-focus="2026">2026 Focus</button>
+        <button type="button" class="seg-btn" data-focus="2025">2025 Focus</button>
+      </div>
+
+      <button type="button" id="toggleShiftsBtn" class="shifts-toggle-btn active" aria-pressed="true">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+        <span>Highlight Key Shifts: ON</span>
+      </button>
+    </div>
+  </div>
+
+  <main class="container">
+    <!-- ======================================================================
+         KEY SHIFTS SUMMARY BANNER
+         ====================================================================== -->
+    <section id="shiftsBanner" class="shifts-banner" aria-label="Key Year-over-Year Shifts">
+      <div class="shift-pill-card">
+        <div class="shift-pill-title">Total Learning Volume</div>
+        <div class="shift-pill-stat">+710 Hours (+4.5%)</div>
+        <div class="shift-pill-desc">Total learning hours expanded from 15,621 hrs in 2025 to 16,331 hrs in 2026.</div>
+      </div>
+
+      <div class="shift-pill-card">
+        <div class="shift-pill-title">ILT Hours Surge</div>
+        <div class="shift-pill-stat">+117.4% YoY Growth</div>
+        <div class="shift-pill-desc">Instructor-led training more than doubled (125.25 → 272.25 hrs) across fewer, deeper courses.</div>
+      </div>
+
+      <div class="shift-pill-card caution">
+        <div class="shift-pill-title">LinkedIn Engagement Shift</div>
+        <div class="shift-pill-stat">-27 pts Login Rate</div>
+        <div class="shift-pill-desc">Logins moved from 70% to 43%, yet active learners kept steady depth (~2h 8m per viewer).</div>
+      </div>
+
+      <div class="shift-pill-card">
+        <div class="shift-pill-title">AI &amp; Safety Evolution</div>
+        <div class="shift-pill-stat">2 New Top-5 Entries</div>
+        <div class="shift-pill-desc"><em>Claude Code 101</em> &amp; collaborative Psychological Safety entered the 2026 leaderboard.</div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 1: OVERALL LEARNING & TRAINING
+         ====================================================================== -->
+    <section class="dashboard-section" aria-labelledby="sec1-title">
+      <div class="section-header">
+        <div class="section-title-group">
+          <div class="section-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+          </div>
+          <div>
+            <h2 id="sec1-title" class="section-title">Overall Learning &amp; Training</h2>
+            <p class="section-sub">Total organizational learning hours and instructor-led training (ILT) delivery</p>
+          </div>
+        </div>
+        <div class="mini-bubbles" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <!-- Card 1: Total Learning Hours -->
+        <article class="card major-shift">
+          <div class="card-top">
+            <h3 class="card-label">Total Learning &amp; Training Hours</h3>
+            <span class="delta-badge delta-up">▲ +710 hrs (+4.5%)</span>
+          </div>
+          <div class="year-bars">
+            <div class="year-row" data-year="2026">
+              <div class="year-row-header">
+                <span class="year-tag y2026">2026</span>
+                <span class="year-value">16,331 hrs</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill y2026" data-width="100%"></div>
+              </div>
+            </div>
+            <div class="year-row" data-year="2025">
+              <div class="year-row-header">
+                <span class="year-tag y2025">2025</span>
+                <span class="year-value muted-val">15,621 hrs</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill y2025" data-width="95.6%"></div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 2: ILT Hours -->
+        <article class="card major-shift">
+          <div class="card-top">
+            <h3 class="card-label">Instructor-Led Training (ILT) Hours</h3>
+            <span class="delta-badge delta-up-strong">▲ +147 hrs (+117.4%)</span>
+          </div>
+          <div class="year-bars">
+            <div class="year-row" data-year="2026">
+              <div class="year-row-header">
+                <span class="year-tag y2026">2026</span>
+                <span class="year-value">272.25 hrs</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill y2026" data-width="100%"></div>
+              </div>
+            </div>
+            <div class="year-row" data-year="2025">
+              <div class="year-row-header">
+                <span class="year-tag y2025">2025</span>
+                <span class="year-value muted-val">125.25 hrs</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill y2025" data-width="46%"></div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 3: Number of ILT Courses -->
+        <article class="card major-shift">
+          <div class="card-top">
+            <h3 class="card-label">Number of ILT Courses</h3>
+            <span class="delta-badge delta-neutral">▼ -14 courses (-38.9%)</span>
+          </div>
+          <div class="year-bars">
+            <div class="year-row" data-year="2026">
+              <div class="year-row-header">
+                <span class="year-tag y2026">2026</span>
+                <span class="year-value">22 courses</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill y2026" data-width="61.1%"></div>
+              </div>
+            </div>
+            <div class="year-row" data-year="2025">
+              <div class="year-row-header">
+                <span class="year-tag y2025">2025</span>
+                <span class="year-value muted-val">36 courses</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill y2025" data-width="100%"></div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Strategic ILT Depth Callout -->
+      <div class="insight-callout">
+        <div>
+          <span class="insight-badge">Strategic Shift Highlight</span>
+          <div class="insight-headline">Fewer Courses, <strong>+256% Deeper Immersion</strong> per ILT Session</div>
+          <p style="font-size: 0.88rem; color: rgba(255,255,255,0.8); margin-top: 4px;">
+            While total ILT course count streamlined from 36 to 22, total ILT hours more than doubled—raising average duration per course from 3.48 hrs to 12.38 hrs.
+          </p>
+        </div>
+        <div class="insight-math">
+          <div class="math-box">
+            <small>2025 Avg / Course</small>
+            <span>3.48 hrs</span>
+          </div>
+          <div style="color: var(--ta-green); font-weight: 800; font-size: 1.25rem;">→</div>
+          <div class="math-box highlight">
+            <small>2026 Avg / Course</small>
+            <span>12.38 hrs</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 2: LINKEDIN LEARNING ENGAGEMENT (NO BENCHMARKS)
+         ====================================================================== -->
+    <section class="dashboard-section" aria-labelledby="sec2-title">
+      <div class="section-header">
+        <div class="section-title-group">
+          <div class="section-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polygon points="10 8 16 12 10 16 10 8"></polygon></svg>
+          </div>
+          <div>
+            <h2 id="sec2-title" class="section-title">LinkedIn Learning Engagement</h2>
+            <p class="section-sub">Platform login activation, video consumption, and average time invested per active learner</p>
+          </div>
+        </div>
+        <div class="mini-bubbles" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <!-- Ring Card 1: Learners Logging In -->
+        <article class="card major-shift">
+          <div class="card-top">
+            <h3 class="card-label">Learners Logging In</h3>
+            <span class="delta-badge delta-down">▼ -27 pts YoY</span>
+          </div>
+          <div class="rings-pair">
+            <div class="ring-item" data-year="2025">
+              <div class="ring-svg-wrap">
+                <svg class="ring-svg" viewBox="0 0 100 100">
+                  <circle class="ring-bg" cx="50" cy="50" r="44"></circle>
+                  <circle class="ring-progress y2025" cx="50" cy="50" r="44" data-pct="70"></circle>
+                </svg>
+                <div class="ring-center-text">
+                  <span class="ring-val">70%</span>
+                  <span class="ring-yr">2025</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="ring-item" data-year="2026">
+              <div class="ring-svg-wrap">
+                <svg class="ring-svg" viewBox="0 0 100 100">
+                  <circle class="ring-bg" cx="50" cy="50" r="44"></circle>
+                  <circle class="ring-progress y2026" cx="50" cy="50" r="44" data-pct="43"></circle>
+                </svg>
+                <div class="ring-center-text">
+                  <span class="ring-val">43%</span>
+                  <span class="ring-yr">2026</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="card-footnote">
+            <span>Relative change: -38.6%</span>
+            <strong>Opportunity area</strong>
+          </div>
+        </article>
+
+        <!-- Ring Card 2: Average Video Views per Viewer -->
+        <article class="card">
+          <div class="card-top">
+            <h3 class="card-label">Avg. Video Views per Viewer</h3>
+            <span class="delta-badge delta-neutral">▼ -4 views (-16.7%)</span>
+          </div>
+          <div class="rings-pair">
+            <div class="ring-item" data-year="2025">
+              <div class="ring-svg-wrap">
+                <svg class="ring-svg" viewBox="0 0 100 100">
+                  <circle class="ring-bg" cx="50" cy="50" r="44"></circle>
+                  <circle class="ring-progress y2025" cx="50" cy="50" r="44" data-pct="80"></circle>
+                </svg>
+                <div class="ring-center-text">
+                  <span class="ring-val">24</span>
+                  <span class="ring-yr">2025</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="ring-item" data-year="2026">
+              <div class="ring-svg-wrap">
+                <svg class="ring-svg" viewBox="0 0 100 100">
+                  <circle class="ring-bg" cx="50" cy="50" r="44"></circle>
+                  <circle class="ring-progress y2026" cx="50" cy="50" r="44" data-pct="66.7"></circle>
+                </svg>
+                <div class="ring-center-text">
+                  <span class="ring-val">20</span>
+                  <span class="ring-yr">2026</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="card-footnote">
+            <span>24 → 20 videos / learner</span>
+            <strong>More selective viewing</strong>
+          </div>
+        </article>
+
+        <!-- Ring Card 3: Average Hours per Viewer -->
+        <article class="card">
+          <div class="card-top">
+            <h3 class="card-label">Avg. Hours per Viewer</h3>
+            <span class="delta-badge delta-up">◆ -3 mins (-2.3% Steady)</span>
+          </div>
+          <div class="rings-pair">
+            <div class="ring-item" data-year="2025">
+              <div class="ring-svg-wrap">
+                <svg class="ring-svg" viewBox="0 0 100 100">
+                  <circle class="ring-bg" cx="50" cy="50" r="44"></circle>
+                  <circle class="ring-progress y2025" cx="50" cy="50" r="44" data-pct="87.3"></circle>
+                </svg>
+                <div class="ring-center-text">
+                  <span class="ring-val">2h 11m</span>
+                  <span class="ring-yr">2025</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="ring-item" data-year="2026">
+              <div class="ring-svg-wrap">
+                <svg class="ring-svg" viewBox="0 0 100 100">
+                  <circle class="ring-bg" cx="50" cy="50" r="44"></circle>
+                  <circle class="ring-progress y2026" cx="50" cy="50" r="44" data-pct="85.3"></circle>
+                </svg>
+                <div class="ring-center-text">
+                  <span class="ring-val">2h 8m</span>
+                  <span class="ring-yr">2026</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="card-footnote">
+            <span>131 mins → 128 mins</span>
+            <strong>High retention per viewer</strong>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 3: TOP 5 MOST POPULAR LINKEDIN LEARNING COURSES
+         ====================================================================== -->
+    <section class="dashboard-section" aria-labelledby="sec3-title">
+      <div class="section-header">
+        <div class="section-title-group">
+          <div class="section-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg>
+          </div>
+          <div>
+            <h2 id="sec3-title" class="section-title">Top 5 Most Popular LinkedIn Learning Courses</h2>
+            <p class="section-sub">Click or hover any course to compare year-over-year rank movement and viewer changes</p>
+          </div>
+        </div>
+        <div class="mini-bubbles" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+      </div>
+
+      <!-- Interactive Filter Tabs -->
+      <div class="course-tabs" role="tablist" aria-label="Course Comparison Filters">
+        <button type="button" class="course-tab active" data-course-filter="all">Side-by-Side Comparison</button>
+        <button type="button" class="course-tab" data-course-filter="new">★ New in 2026</button>
+        <button type="button" class="course-tab" data-course-filter="returning">Returning Favorites</button>
+        <button type="button" class="course-tab" data-course-filter="movers">▲▼ Rank Movers</button>
+      </div>
+
+      <div class="courses-grid">
+        <!-- 2025 Column -->
+        <div class="year-column" data-year="2025">
+          <div class="col-header">
+            <h3 class="col-title">2025 Top Courses</h3>
+            <span style="font-size: 0.8rem; font-weight: 600; color: var(--ta-text-muted);">245 Total Top-5 Views</span>
+          </div>
+
+          <div class="course-list">
+            <!-- 2025 #1 -->
+            <div class="course-item" data-course-id="first-time-mgr" data-tags="returning" data-detail="Held #1 for two consecutive years (78 viewers in 2025 → 68 viewers in 2026), remaining Tripadvisor's #1 foundational leadership course.">
+              <div class="course-top">
+                <span class="rank-badge y2025-rank">1</span>
+                <div class="course-info">
+                  <div class="course-name">Building the Reputation and Skills to Become a First-Time Manager</div>
+                  <div class="course-meta">
+                    <span class="meta-chip">⏱ 55m 50s</span>
+                    <span class="meta-chip">👥 78 viewers</span>
+                  </div>
+                  <div class="viewer-bar-wrap"><div class="viewer-bar-fill y2025" style="width: 100%;"></div></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 2025 #2 -->
+            <div class="course-item" data-course-id="ai-tools-2023" data-tags="dropped" data-detail="Ranked #2 in 2025 (50 viewers). Replaced in 2026 by 'Claude Code 101 by Anthropic' (#4, 45 viewers), reflecting a shift from general AI productivity to hands-on agentic coding.">
+              <div class="course-top">
+                <span class="rank-badge y2025-rank">2</span>
+                <div class="course-info">
+                  <div class="course-name">How to Boost Your Productivity with AI Tools (2023)</div>
+                  <div class="course-meta">
+                    <span class="meta-chip">⏱ 1h 0m</span>
+                    <span class="meta-chip">👥 50 viewers</span>
+                  </div>
+                  <div class="viewer-bar-wrap"><div class="viewer-bar-fill y2025" style="width: 64.1%;"></div></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 2025 #3 -->
+            <div class="course-item" data-course-id="deib" data-tags="returning movers" data-detail="Climbed from #3 in 2025 (40 viewers) to #2 in 2026 (54 viewers)—a +35% surge in learner engagement.">
+              <div class="course-top">
+                <span class="rank-badge y2025-rank">3</span>
+                <div class="course-info">
+                  <div class="course-name">Foundations of Diversity, Equity, Inclusion, and Belonging</div>
+                  <div class="course-meta">
+                    <span class="meta-chip">⏱ 39m 58s</span>
+                    <span class="meta-chip">👥 40 viewers</span>
+                  </div>
+                  <div class="viewer-bar-wrap"><div class="viewer-bar-fill y2025" style="width: 51.3%;"></div></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 2025 #4 -->
+            <div class="course-item" data-course-id="coaching" data-tags="returning movers" data-detail="Moved from #4 in 2025 (40 viewers) to #5 in 2026 (37 viewers), sustaining consistent manager coaching interest across both years.">
+              <div class="course-top">
+                <span class="rank-badge y2025-rank">4</span>
+                <div class="course-info">
+                  <div class="course-name">Coaching in Action for Leaders and Managers</div>
+                  <div class="course-meta">
+                    <span class="meta-chip">⏱ 34m 52s</span>
+                    <span class="meta-chip">👥 40 viewers</span>
+                  </div>
+                  <div class="viewer-bar-wrap"><div class="viewer-bar-fill y2025" style="width: 51.3%;"></div></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 2025 #5 -->
+            <div class="course-item" data-course-id="psych-safety-2025" data-tags="dropped" data-detail="Ranked #5 in 2025 (37 viewers). In 2026, learners gravitated toward a newer, peer-focused Psychological Safety course (#3, 52 viewers).">
+              <div class="course-top">
+                <span class="rank-badge y2025-rank">5</span>
+                <div class="course-info">
+                  <div class="course-name">Psychological Safety: Clear Blocks to Innovation, Collaboration, and Risk-Taking</div>
+                  <div class="course-meta">
+                    <span class="meta-chip">⏱ 34m 27s</span>
+                    <span class="meta-chip">👥 37 viewers</span>
+                  </div>
+                  <div class="viewer-bar-wrap"><div class="viewer-bar-fill y2025" style="width: 47.4%;"></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2026 Column -->
+        <div class="year-column" data-year="2026">
+          <div class="col-header">
+            <h3 class="col-title">2026 Top Courses</h3>
+            <span style="font-size: 0.8rem; font-weight: 700; color: #005A2B;">256 Total Top-5 Views (+4.5%)</span>
+          </div>
+
+          <div class="course-list">
+            <!-- 2026 #1 -->
+            <div class="course-item" data-course-id="first-time-mgr" data-tags="returning" data-detail="#1 Two Years Running: 68 viewers in 2026 vs. 78 in 2025 (-10 viewers). Continues to be the cornerstone course for emerging leaders.">
+              <div class="course-top">
+                <span class="rank-badge">1</span>
+                <div class="course-info">
+                  <div class="course-name">Building the Reputation and Skills to Become a First-Time Manager</div>
+                  <div class="course-meta">
+                    <span class="meta-chip">⏱ 55m 50s</span>
+                    <span class="meta-chip">👥 68 viewers</span>
+                  </div>
+                  <div class="viewer-bar-wrap"><div class="viewer-bar-fill" style="width: 87.2%;"></div></div>
+                  <span class="status-pill status-steady">#1 Two Years Running (-10 viewers)</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 2026 #2 -->
+            <div class="course-item" data-course-id="deib" data-tags="returning movers" data-detail="Biggest Returning Gainer: Jumped from #3 (40 viewers) to #2 (54 viewers)—adding +14 viewers (+35% YoY).">
+              <div class="course-top">
+                <span class="rank-badge">2</span>
+                <div class="course-info">
+                  <div class="course-name">Foundations of Diversity, Equity, Inclusion, and Belonging</div>
+                  <div class="course-meta">
+                    <span class="meta-chip">⏱ 39m 58s</span>
+                    <span class="meta-chip">👥 54 viewers</span>
+                  </div>
+                  <div class="viewer-bar-wrap"><div class="viewer-bar-fill" style="width: 69.2%;"></div></div>
+                  <span class="status-pill status-up">▲ Up 1 Spot (+14 viewers / +35%)</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 2026 #3 -->
+            <div class="course-item" data-course-id="psych-safety-2026" data-tags="new" data-detail="New Entry at #3 (52 viewers): Replaces the 2025 #5 Psychological Safety course while attracting +15 more viewers (+40.5% higher topic reach).">
+              <div class="course-top">
+                <span class="rank-badge">3</span>
+                <div class="course-info">
+                  <div class="course-name">How to Collaborate with Your Colleagues to Build Psychological Safety Together</div>
+                  <div class="course-meta">
+                    <span class="meta-chip">⏱ 25m 36s</span>
+                    <span class="meta-chip">👥 52 viewers</span>
+                  </div>
+                  <div class="viewer-bar-wrap"><div class="viewer-bar-fill" style="width: 66.7%;"></div></div>
+                  <span class="status-pill status-new">★ New Entry (+15 viewers vs. 2025 Psych Safety)</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 2026 #4 -->
+            <div class="course-item" data-course-id="claude-code" data-tags="new" data-detail="New Entry at #4 (45 viewers, 1h 7m): Longest course in the Top 5, marking a clear evolution from general AI tools (2025 #2) to agentic coding workflows.">
+              <div class="course-top">
+                <span class="rank-badge">4</span>
+                <div class="course-info">
+                  <div class="course-name">Claude Code 101 by Anthropic</div>
+                  <div class="course-meta">
+                    <span class="meta-chip">⏱ 1h 7m</span>
+                    <span class="meta-chip">👥 45 viewers</span>
+                  </div>
+                  <div class="viewer-bar-wrap"><div class="viewer-bar-fill" style="width: 57.7%;"></div></div>
+                  <span class="status-pill status-new">★ New Entry (Shifts AI focus to agentic coding)</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 2026 #5 -->
+            <div class="course-item" data-course-id="coaching" data-tags="returning movers" data-detail="Moved from #4 (40 viewers) to #5 (37 viewers), holding a Top-5 spot for the second straight year with only a -3 viewer variance.">
+              <div class="course-top">
+                <span class="rank-badge">5</span>
+                <div class="course-info">
+                  <div class="course-name">Coaching in Action for Leaders and Managers</div>
+                  <div class="course-meta">
+                    <span class="meta-chip">⏱ 34m 52s</span>
+                    <span class="meta-chip">👥 37 viewers</span>
+                  </div>
+                  <div class="viewer-bar-wrap"><div class="viewer-bar-fill" style="width: 47.4%;"></div></div>
+                  <span class="status-pill status-down">▼ Down 1 Spot (-3 viewers)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Course Insight Bar -->
+      <div class="course-detail-drawer" id="courseDrawer" aria-live="polite">
+        <div>
+          <div class="drawer-title" id="drawerTitle">💡 Course Comparison Spotlight</div>
+          <div class="drawer-desc" id="drawerDesc">Hover or click any course card above to inspect its year-over-year trajectory and matching counterpart.</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       FOOTER & EXPORT / PRINT UTILITIES
+       ======================================================================== -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-note">
+        <strong>Learning &amp; Development Annual Review (2025 vs. 2026)</strong> • Standalone Interactive Report
+      </div>
+      <div class="footer-actions">
+        <button type="button" id="copySummaryBtn" class="btn-action btn-secondary">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <span>Copy YoY Summary</span>
+        </button>
+        <button type="button" id="printBtn" class="btn-action btn-primary">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+          <span>Print / Save PDF</span>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Custom Non-Blocking Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- ========================================================================
+       JAVASCRIPT INTERACTIVITY
+       ======================================================================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Animate horizontal progress bars & SVG circular rings on load
+      requestAnimationFrame(() => {
+        document.querySelectorAll('.progress-fill').forEach((bar) => {
+          const targetWidth = bar.getAttribute('data-width');
+          if (targetWidth) bar.style.width = targetWidth;
+        });
+
+        const circumference = 2 * Math.PI * 44; // ~276.46
+        document.querySelectorAll('.ring-progress').forEach((circle) => {
+          const pct = parseFloat(circle.getAttribute('data-pct')) || 0;
+          const offset = circumference - (pct / 100) * circumference;
+          circle.style.strokeDashoffset = offset;
+        });
+      });
+
+      // 2. Year Focus Segmented Toggle ('Compare Both', '2026 Focus', '2025 Focus')
+      const focusBtns = document.querySelectorAll('.seg-btn');
+      focusBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          focusBtns.forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          const focusVal = btn.getAttribute('data-focus');
+          document.body.setAttribute('data-year-focus', focusVal);
+        });
+      });
+
+      // 3. Highlight Key Shifts Toggle & Banner Visibility
+      const toggleShiftsBtn = document.getElementById('toggleShiftsBtn');
+      const shiftsBanner = document.getElementById('shiftsBanner');
+      let shiftsHighlighted = true;
+
+      toggleShiftsBtn.addEventListener('click', () => {
+        shiftsHighlighted = !shiftsHighlighted;
+        document.body.classList.toggle('highlight-shifts', shiftsHighlighted);
+        shiftsBanner.classList.toggle('hidden', !shiftsHighlighted);
+        toggleShiftsBtn.classList.toggle('active', shiftsHighlighted);
+        toggleShiftsBtn.setAttribute('aria-pressed', String(shiftsHighlighted));
+        toggleShiftsBtn.querySelector('span').textContent = shiftsHighlighted
+          ? 'Highlight Key Shifts: ON'
+          : 'Highlight Key Shifts: OFF';
+      });
+
+      // 4. Top 5 Courses Filter Tabs
+      const courseTabs = document.querySelectorAll('.course-tab');
+      const courseItems = document.querySelectorAll('.course-item');
+
+      courseTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          courseTabs.forEach((t) => t.classList.remove('active'));
+          tab.classList.add('active');
+          const filter = tab.getAttribute('data-course-filter');
+
+          courseItems.forEach((item) => {
+            if (filter === 'all') {
+              item.classList.remove('dimmed');
+            } else {
+              const tags = (item.getAttribute('data-tags') || '').split(' ');
+              if (tags.includes(filter)) {
+                item.classList.remove('dimmed');
+              } else {
+                item.classList.add('dimmed');
+              }
+            }
+          });
+        });
+      });
+
+      // 5. Cross-Year Course Linking & Interactive Spotlight Drawer
+      const drawerTitle = document.getElementById('drawerTitle');
+      const drawerDesc = document.getElementById('drawerDesc');
+
+      function updateSpotlight(item) {
+        const courseName = item.querySelector('.course-name').textContent;
+        const detail = item.getAttribute('data-detail');
+        drawerTitle.textContent = `📌 ${courseName}`;
+        drawerDesc.textContent = detail;
+      }
+
+      courseItems.forEach((item) => {
+        const courseId = item.getAttribute('data-course-id');
+
+        item.addEventListener('mouseenter', () => {
+          document.querySelectorAll(`.course-item[data-course-id="${courseId}"]`).forEach((match) => {
+            match.classList.add('linked-hover');
+          });
+          updateSpotlight(item);
+        });
+
+        item.addEventListener('mouseleave', () => {
+          document.querySelectorAll(`.course-item[data-course-id="${courseId}"]`).forEach((match) => {
+            match.classList.remove('linked-hover');
+          });
+        });
+
+        item.addEventListener('click', () => {
+          courseItems.forEach((c) => c.classList.remove('selected-course'));
+          document.querySelectorAll(`.course-item[data-course-id="${courseId}"]`).forEach((match) => {
+            match.classList.add('selected-course');
+          });
+          updateSpotlight(item);
+        });
+      });
+
+      // 6. Copy YoY Summary to Clipboard (using textarea fallback for iFrame/GitHub compatibility)
+      const toast = document.getElementById('toast');
+      let toastTimer;
+
+      function showToast(message) {
+        toast.textContent = message;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.remove('show');
+        }, 3000);
+      }
+
+      document.getElementById('copySummaryBtn').addEventListener('click', () => {
+        const summaryText = [
+          'Learning & Development: 2025 vs. 2026 Highlights',
+          '• Total Learning Hours: 16,331 hrs in 2026 vs. 15,621 hrs in 2025 (+710 hrs / +4.5%)',
+          '• Instructor-Led Training (ILT) Hours: 272.25 hrs in 2026 vs. 125.25 hrs in 2025 (+147 hrs / +117.4%)',
+          '• ILT Courses: 22 courses in 2026 vs. 36 in 2025 (Avg. course depth jumped from 3.48 hrs to 12.38 hrs)',
+          '• LinkedIn Learning: 43% logins (vs. 70%), 20 avg video views (vs. 24), 2h 8m avg hours/viewer (vs. 2h 11m)',
+          '• 2026 #1 Course: Building the Reputation and Skills to Become a First-Time Manager (68 viewers)',
+          '• New 2026 Top-5 Entries: Collaborative Psychological Safety (#3, 52 viewers) & Claude Code 101 by Anthropic (#4, 45 viewers)'
+        ].join('\n');
+
+        const tempArea = document.createElement('textarea');
+        tempArea.value = summaryText;
+        tempArea.style.position = 'fixed';
+        tempArea.style.opacity = '0';
+        document.body.appendChild(tempArea);
+        tempArea.select();
+        try {
+          document.execCommand('copy');
+          showToast('✓ YoY Summary copied to clipboard!');
+        } catch (err) {
+          showToast('Unable to copy automatically.');
+        }
+        document.body.removeChild(tempArea);
+      });
+
+      // 7. Print / Save PDF
+      document.getElementById('printBtn').addEventListener('click', () => {
+        window.print();
+      });
+    });
+  </script>
+</body>
+</html>
